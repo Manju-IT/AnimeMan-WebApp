@@ -1,0 +1,214 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AnimeGANv3 Web UI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>AnimeGANv3 Web App</h1>
+            <p>Turn your photos into anime style!</p>
+        </header>
+
+        <main>
+            <div class="upload-section">
+                <form id="uploadForm" enctype="multipart/form-data">
+                    <div class="file-input-wrapper">
+                        <label for="fileInput" class="file-label">
+                            <span id="fileName">Choose an image...</span>
+                            <input type="file" id="fileInput" name="file" accept="image/png, image/jpeg, image/jpg" required>
+                        </label>
+                    </div>
+                    <button type="submit" class="submit-btn" id="submitBtn">Generate Anime Image</button>
+                </form>
+            </div>
+
+            <div class="loading" id="loadingDiv" style="display: none;">
+                <div class="spinner"></div>
+                <p>Processing image...</p>
+            </div>
+
+            <div class="results-section" id="resultsSection" style="display: none;">
+                <div class="image-box">
+                    <h3>Original</h3>
+                    <img id="originalImg" src="" alt="Original Image">
+                </div>
+                <div class="image-box">
+                    <h3>Anime Style</h3>
+                    <img id="resultImg" src="" alt="Animeified Result">
+                    <a id="downloadBtn" href="" download="anime_result.jpg" class="download-btn">Download Result</a>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html> -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>AnimeMan| Neural Anime Style Transfer</title>
+    <!-- Google Fonts + Icon Library -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+<body>
+
+    <!-- animated gradient orb background -->
+    <div class="gradient-orb"></div>
+    <div class="gradient-orb second"></div>
+    <div class="noise-overlay"></div>
+
+    <div class="container">
+        <header class="hero-section">
+            <div class="badge">
+                <i class="fas fa-magic"></i> AI-Powered
+            </div>
+            <h1 class="glow-text">Anime<span class="highlight">Man</span></h1>
+            <p class="subtitle">Transform your portraits into cinematic anime art with state-of-the-art neural style transfer.</p>
+        </header>
+
+        <main>
+            <!-- upload zone: glassmorphic drag & drop area -->
+            <div class="upload-zone" id="uploadZone">
+                <form id="uploadForm" enctype="multipart/form-data">
+                    <input type="file" id="fileInput" name="file" accept="image/png, image/jpeg, image/jpg" hidden>
+                    
+                    <div class="drop-area" id="dropArea">
+                        <div class="upload-icon">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                        </div>
+                        <h3>Drag & drop your image here</h3>
+                        <p>or <span class="browse-link" id="browseLink">browse files</span></p>
+                        <div class="file-info" id="fileInfo">
+                            <i class="fas fa-image"></i>
+                            <span id="fileName">No file selected</span>
+                        </div>
+                        <div class="image-preview" id="imagePreviewContainer" style="display: none;">
+                            <img id="localPreview" alt="Preview">
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="submit-btn" id="submitBtn">
+                        <span class="btn-text">Generate Anime Art</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                </form>
+            </div>
+
+            <!-- loading overlay with modern spinner -->
+            <div class="loading-container" id="loadingDiv" style="display: none;">
+                <div class="modern-spinner"></div>
+                <p class="loading-text">Neural network is stylizing your image...</p>
+                <div class="loading-dots">
+                    <span></span><span></span><span></span>
+                </div>
+            </div>
+
+            <!-- results: dual panel with cinematic reveal -->
+            <div class="results-section" id="resultsSection" style="display: none;">
+                <div class="image-card original-card">
+                    <div class="card-header">
+                        <i class="fas fa-camera-retro"></i>
+                        <h3>Original Capture</h3>
+                    </div>
+                    <div class="image-wrapper">
+                        <img id="originalImg" src="" alt="Original image">
+                        <div class="image-overlay">
+                            <i class="fas fa-expand-alt"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="image-card anime-card">
+                    <div class="card-header">
+                        <i class="fas fa-dragon"></i>
+                        <h3>AnimeMan Masterpiece</h3>
+                    </div>
+                    <div class="image-wrapper">
+                        <img id="resultImg" src="" alt="Anime style result">
+                        <div class="image-overlay">
+                            <i class="fas fa-expand-alt"></i>
+                        </div>
+                    </div>
+                    <div class="card-actions">
+                        <a id="downloadBtn" href="" download="anime_masterpiece.jpg" class="download-btn">
+                            <i class="fas fa-download"></i> Download HD Result
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </main>
+        <!-- ========== NEW: Style Selector & Advanced Options ========== -->
+<div class="advanced-options" id="advancedOptions" style="display: none;">
+    <div class="option-group">
+        <label for="styleSelect">🎨 Anime Style</label>
+        <select id="styleSelect">
+            <option value="default">✨ Classic AnimeGAN</option>
+            <option value="shinkai">🌌 Makoto Shinkai</option>
+            <option value="ghibli">🍃 Studio Ghibli</option>
+            <option value="paprika">🌀 Paprika (Satoshi Kon)</option>
+        </select>
+        <p class="option-hint">Select a style (if supported by backend)</p>
+    </div>
+    <div class="option-group">
+        <label for="qualitySlider">📸 Output Quality</label>
+        <input type="range" id="qualitySlider" min="0.8" max="1.0" step="0.01" value="1.0">
+        <span id="qualityValue">100%</span>
+    </div>
+</div>
+
+<!-- ========== NEW: Before/After Slider (appears after results) ========== -->
+<div id="comparisonContainer" class="comparison-container" style="display: none;">
+    <div class="comparison-header">
+        <h3><i class="fas fa-sliders-h"></i> Interactive Comparison</h3>
+        <p>Drag the slider to compare original vs anime</p>
+    </div>
+    <div class="comparison-slider-wrapper">
+        <div class="comparison-image">
+            <img id="compareOriginal" alt="Original">
+            <div class="comparison-overlay" id="comparisonOverlay">
+                <img id="compareAnime" alt="Anime result">
+            </div>
+            <input type="range" id="comparisonSlider" min="0" max="100" value="50" class="comparison-range">
+        </div>
+    </div>
+</div>
+
+<!-- ========== NEW: Image History Panel ========== -->
+<div id="historyPanel" class="history-panel" style="display: none;">
+    <div class="history-header">
+        <h3><i class="fas fa-history"></i> Recent Creations</h3>
+        <button id="clearHistoryBtn" class="clear-history"><i class="fas fa-trash-alt"></i> Clear</button>
+    </div>
+    <div id="historyList" class="history-list"></div>
+</div>
+
+<!-- ========== NEW: Share & Export Buttons ========== -->
+<div id="shareExportBar" class="share-export-bar" style="display: none;">
+    <button id="shareBtn" class="share-btn"><i class="fas fa-share-alt"></i> Share</button>
+    <button id="downloadPngBtn" class="download-format-btn"><i class="fas fa-file-image"></i> PNG</button>
+    <button id="downloadWebpBtn" class="download-format-btn"><i class="fas fa-file-image"></i> WebP</button>
+    <button id="copyLinkBtn" class="copy-link-btn"><i class="fas fa-link"></i> Copy Link</button>
+</div>
+
+        <footer>
+            <p>Powered by Manjunath Kaaluru • Real-time style transfer • Credits to Tachibana Yoshino For creative inspiration</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

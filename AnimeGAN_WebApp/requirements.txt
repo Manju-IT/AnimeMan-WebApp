@@ -1,0 +1,6 @@
+Flask
+Werkzeug
+Pillow
+onnxruntime
+numpy
+opencv-python
